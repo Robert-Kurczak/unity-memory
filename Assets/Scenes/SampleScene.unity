@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -256,6 +257,31 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c1aac791f811b01a19789dea823dd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Camera
+  board: {fileID: 1655110424}
+  boardDistance: -18
+--- !u!114 &1655110424 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 698142196802552123, guid: 4dc3d6a47cbc3fbf59d3e3df5f69c438, type: 3}
+  m_PrefabInstance: {fileID: 6642837847137537808}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb8f7c70aba567f7aecea98186bcce3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Board
 --- !u!1001 &6642837847137537808
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265,12 +291,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 698142196802552123, guid: 4dc3d6a47cbc3fbf59d3e3df5f69c438, type: 3}
-      propertyPath: boardDimensions.x
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 698142196802552123, guid: 4dc3d6a47cbc3fbf59d3e3df5f69c438, type: 3}
-      propertyPath: boardDimensions.y
-      value: 4
+      propertyPath: spacing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7627459797780620040, guid: 4dc3d6a47cbc3fbf59d3e3df5f69c438, type: 3}
       propertyPath: m_Name

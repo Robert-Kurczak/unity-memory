@@ -45,5 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Board
   tileTemplate: {fileID: 3764344667094070768, guid: f5106a5e98e61e23b92a01a029201502, type: 3}
-  boardDimensions: {x: 0, y: 0}
+  boardDimensions: {x: 4, y: 4}
   spacing: 0.5
