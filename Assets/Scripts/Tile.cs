@@ -5,6 +5,9 @@ public class Tile : MonoBehaviour
     [SerializeField]
     private SpriteRenderer renderer;
 
+    [SerializeField]
+    private Animator animator;
+
     private int id;
 
     public int GetId()
@@ -20,5 +23,15 @@ public class Tile : MonoBehaviour
     public void SetSprite(Sprite sprite)
     {
         renderer.sprite = sprite;
+    }
+
+    public void Show()
+    {
+        animator.SetBool("IsFlipped", true);
+    }
+
+    public void Hide()
+    {
+        animator.SetBool("IsFlipped", false);
     }
 }

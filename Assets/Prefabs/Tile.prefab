@@ -439,6 +439,7 @@ GameObject:
   - component: {fileID: 5233256367808623478}
   - component: {fileID: 1541000034456202628}
   - component: {fileID: 7790307053073701818}
+  - component: {fileID: 6191483384018290059}
   m_Layer: 0
   m_Name: Tile
   m_TagString: Untagged
@@ -497,3 +498,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   renderer: {fileID: 804317863314143828}
+  animator: {fileID: 6191483384018290059}
+--- !u!95 &6191483384018290059
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3764344667094070768}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b7c9c4d97703a8df2a16c39044a0c2a0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
