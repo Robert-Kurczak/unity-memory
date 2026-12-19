@@ -9,6 +9,9 @@ public class Board : MonoBehaviour
     private Vector2Int tilesArrangement = new(4, 4);
 
     [SerializeField]
+    private Sprite[] sprites;
+
+    [SerializeField]
     private float spacing = 0.5F;
 
     private Vector2 tileSize;
@@ -28,19 +31,56 @@ public class Board : MonoBehaviour
         );
     }
 
+    private void CreateTile(int x, int y, int id, Sprite sprite)
+    {
+        Vector2 position = new(
+            x: (tileSize.x + spacing) * x,
+            y: (tileSize.y + spacing) * y
+        );
+
+        GameObject tileObject = Instantiate(tileTemplate, position, Quaternion.identity, transform);
+        Tile tileScript = tileObject.GetComponent<Tile>();
+
+        tileScript.SetId(id);
+        tileScript.SetSprite(sprite);
+
+        tileObject.name = $"Tile_{x}_{y}";
+    }
+
+    private int[] CreatedIdsTable()
+    {
+        int tilesAmount = tilesArrangement.x * tilesArrangement.y;
+        int uniqueTilesAmount = tilesAmount / 2;
+
+        int[] ids = new int[tilesAmount];
+
+        for (int i = 1; i < tilesAmount; i++)
+        {
+            ids[i] = i % uniqueTilesAmount;
+
+            int randomIndex = Random.Range(0, i + 1);
+
+            (ids[i], ids[randomIndex]) = (ids[randomIndex], ids[i]);
+        }
+
+        return ids;
+    }
+
     private void InitializeTiles()
     {
+        int[] tileIds = CreatedIdsTable();
+        int currentIdIndex = 0;
+
         for (int y = 0; y < tilesArrangement.y; y++)
         {
             for (int x = 0; x < tilesArrangement.x; x++)
             {
-                Vector2 position = new(
-                    x: (tileSize.x + spacing) * x,
-                    y: (tileSize.y + spacing) * y
-                );
+                int id = tileIds[currentIdIndex];
+                Sprite sprite = sprites[id];
 
-                GameObject tile = Instantiate(tileTemplate, position, Quaternion.identity, transform);
-                tile.name = $"Tile_{x}_{y}";
+                CreateTile(x, y, id, sprite);
+
+                currentIdIndex++;
             }
         }
     }

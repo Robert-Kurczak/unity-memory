@@ -45,5 +45,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Board
   tileTemplate: {fileID: 3764344667094070768, guid: f5106a5e98e61e23b92a01a029201502, type: 3}
-  boardDimensions: {x: 4, y: 4}
-  spacing: 0.5
+  tilesArrangement: {x: 4, y: 4}
+  sprites:
+  - {fileID: 21300000, guid: b45e2d79c611e0109a206e0201fe8320, type: 3}
+  - {fileID: 21300000, guid: 275b7857f4c737a439ecc559cf4213b3, type: 3}
+  - {fileID: 21300000, guid: f05c503af6ea3b2a9af6d4fd1e4639fd, type: 3}
+  - {fileID: 21300000, guid: 6344b147ec61a768c9eddeac9bb229e0, type: 3}
+  - {fileID: 21300000, guid: db4719da161d16cd08c8d01e1dc75d03, type: 3}
+  - {fileID: 21300000, guid: 3be0aa6051e14d07d90d4b000251806d, type: 3}
+  - {fileID: 21300000, guid: 28f63f05100953161b97fb2906351e5a, type: 3}
+  - {fileID: 21300000, guid: ba6861c3e0c8ddb21ab9d1e54375fb6b, type: 3}
+  spacing: 1
