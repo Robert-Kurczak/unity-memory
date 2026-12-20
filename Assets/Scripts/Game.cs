@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Game : MonoBehaviour
@@ -33,7 +34,9 @@ public class Game : MonoBehaviour
     {
         if (firstTile.GetId() == secondTile.GetId())
         {
-            score++;
+            score += 2;
+            OnScoreChanged(score);
+
             firstTile.OnClicked -= HandleTileClick;
             secondTile.OnClicked -= HandleTileClick;
         }
@@ -77,5 +80,12 @@ public class Game : MonoBehaviour
     void Start()
     {
         SubscribeToTileEvents();
+    }
+
+    public event Action<int> OnScoreChanged;
+
+    public int GetMaxScore()
+    {
+        return board.GetTiles().Count;
     }
 }
