@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Game : MonoBehaviour
 {
@@ -79,6 +80,7 @@ public class Game : MonoBehaviour
 
     void Start()
     {
+        StopGame();
         SubscribeToTileEvents();
     }
 
@@ -87,5 +89,25 @@ public class Game : MonoBehaviour
     public int GetMaxScore()
     {
         return board.GetTiles().Count;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void StartGame()
+    {
+        Time.timeScale = 1;
+    }
+
+    public void StopGame()
+    {
+        Time.timeScale = 0;
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 }
