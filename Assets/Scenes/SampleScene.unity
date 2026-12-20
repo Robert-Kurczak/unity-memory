@@ -271,6 +271,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Camera
   board: {fileID: 1655110424}
   boardDistance: -18
+--- !u!1 &954860396
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 954860397}
+  - component: {fileID: 954860398}
+  m_Layer: 0
+  m_Name: Game
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &954860397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 954860396}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.12581, y: 0, z: -8.60976}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &954860398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 954860396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324ef8bcd5d4671d58299ed531aff82f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game
+  board: {fileID: 1655110424}
+  checkSeconds: 1.5
+  firstTile: {fileID: 0}
+  secondTile: {fileID: 0}
 --- !u!114 &1655110424 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 698142196802552123, guid: 4dc3d6a47cbc3fbf59d3e3df5f69c438, type: 3}
@@ -345,3 +393,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 330585546}
   - {fileID: 6642837847137537808}
+  - {fileID: 954860397}

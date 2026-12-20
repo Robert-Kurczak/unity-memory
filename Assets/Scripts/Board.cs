@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Board : MonoBehaviour
@@ -16,6 +17,8 @@ public class Board : MonoBehaviour
 
     private Vector2 tileSize;
     private Vector2 boardSize;
+
+    private List<Tile> createdTiles = new();
 
     private Vector2 GetTileSize()
     {
@@ -45,6 +48,8 @@ public class Board : MonoBehaviour
         tileScript.SetSprite(sprite);
 
         tileObject.name = $"Tile_{x}_{y}";
+
+        createdTiles.Add(tileScript);
     }
 
     private int[] CreatedIdsTable()
@@ -89,20 +94,17 @@ public class Board : MonoBehaviour
     {
         tileSize = GetTileSize();
         boardSize = GetBoardSize();
-    }
 
-    void Start()
-    {
         InitializeTiles();
-    }
-
-    void Update()
-    {
-
     }
 
     public Vector2 GetCenter()
     {
         return (Vector2)transform.position - (tileSize / 2.0F) + (boardSize / 2.0F);
+    }
+
+    public List<Tile> GetTiles()
+    {
+        return createdTiles;
     }
 }

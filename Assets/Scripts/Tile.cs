@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Tile : MonoBehaviour
@@ -9,6 +10,13 @@ public class Tile : MonoBehaviour
     private Animator animator;
 
     private int id;
+
+    private void OnMouseDown()
+    {
+        OnClicked?.Invoke(this);
+    }
+
+    public event Action<Tile> OnClicked;
 
     public int GetId()
     {
@@ -27,11 +35,11 @@ public class Tile : MonoBehaviour
 
     public void Show()
     {
-        animator.SetBool("IsFlipped", true);
+        animator.SetTrigger("Show");
     }
 
     public void Hide()
     {
-        animator.SetBool("IsFlipped", false);
+        animator.SetTrigger("Hide");
     }
 }

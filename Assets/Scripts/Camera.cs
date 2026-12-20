@@ -23,9 +23,4 @@ public class Camera : MonoBehaviour
     {
         PositionCamera();
     }
-
-    void Update()
-    {
-
-    }
 }

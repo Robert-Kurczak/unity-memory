@@ -1,0 +1,81 @@
+using UnityEngine;
+
+public class Game : MonoBehaviour
+{
+    [SerializeField]
+    private Board board;
+
+    [SerializeField]
+    private float checkSeconds = 1.5F;
+
+    [SerializeField]
+    private Tile firstTile;
+
+    [SerializeField]
+    private Tile secondTile;
+
+    private bool isChecking = false;
+    private int score = 0;
+
+    private void HandleFirstClick(Tile tile)
+    {
+        firstTile = tile;
+        firstTile.Show();
+    }
+
+    private void HandleSecondClick(Tile tile)
+    {
+        secondTile = tile;
+        secondTile.Show();
+    }
+
+    private void CheckIfMatches()
+    {
+        if (firstTile.GetId() == secondTile.GetId())
+        {
+            score++;
+            firstTile.OnClicked -= HandleTileClick;
+            secondTile.OnClicked -= HandleTileClick;
+        }
+        else
+        {
+            firstTile.Hide();
+            secondTile.Hide();
+        }
+
+        firstTile = null;
+        secondTile = null;
+
+        isChecking = false;
+    }
+
+    private void HandleTileClick(Tile tile)
+    {
+        if (isChecking) return;
+        if (tile == firstTile) return;
+
+        if (firstTile == null)
+        {
+            HandleFirstClick(tile);
+        }
+        else
+        {
+            HandleSecondClick(tile);
+
+            isChecking = true;
+            Invoke("CheckIfMatches", checkSeconds);
+        }
+    }
+
+    private void SubscribeToTileEvents()
+    {
+        board.GetTiles().ForEach(
+            tile => { tile.OnClicked += HandleTileClick; }
+        );
+    }
+
+    void Start()
+    {
+        SubscribeToTileEvents();
+    }
+}
